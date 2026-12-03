@@ -1,0 +1,293 @@
+
+/* ==========================================================================
+   RESET & VARIABLES GENERALES
+   ========================================================================== */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --primary-color: #a83232;
+    --secondary-color: #2c5e3b;
+    --accent-color: #e69c24;
+    --bg-color: #fdfbf7;
+    --card-bg: #ffffff;
+    --text-color: #333333;
+    --text-muted: #666666;
+    --font-heading: 'Playfair Display', Georgia, serif;
+    --font-body: 'Poppins', sans-serif;
+}
+
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: var(--font-body);
+    line-height: 1.6;
+}
+/* ==========================================================================
+   1. ENCABEZADO Y NAVEGACIÓN
+   ========================================================================== */
+.main-header {
+    background-color: var(--primary-color);
+    color: #fff;
+    padding: 1.5rem 1rem;
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+.main-nav a:hover {
+    color: var(--accent-color);
+}
+
+.header-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    max-width: 1200px;
+    margin: 0 auto;
+    gap: 1rem;
+}
+
+.recipe-title {
+    font-family: var(--font-heading);
+    font-size: 2rem;
+    font-weight: 700;
+}
+
+.main-nav ul {
+    display: flex;
+    list-style: none;
+    gap: 1.2rem;
+    flex-wrap: wrap;
+    justify-content: center;
+}
+
+.main-nav a {
+    color: #fff;
+    text-decoration: none;
+    font-weight: 500;
+    transition: color 0.3s ease;
+}
+
+
+
+/* ==========================================================================
+   ESTILOS GENERALES DE SECCIONES
+   ========================================================================== */
+.main-content {
+    max-width: 1200px;
+    margin: 2rem auto;
+    padding: 0 1rem;
+}
+
+.recipe-section {
+    background: var(--card-bg);
+    padding: 2rem;
+    border-radius: 12px;
+    margin-bottom: 2.5rem;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+}
+
+.section-title {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    font-size: 1.8rem;
+    margin-bottom: 1.5rem;
+    border-bottom: 2px solid #f0e6df;
+    padding-bottom: 0.5rem;
+}
+
+.shadow-effect {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    border-radius: 10px;
+}
+
+/* ==========================================================================
+   2. SECCIÓN INGREDIENTES (FLEXBOX)
+   ========================================================================== */
+.ingredients-flex-container {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+}
+
+.ingredients-lists {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.list-card h3 {
+    color: var(--secondary-color);
+    font-size: 1.2rem;
+    margin-bottom: 0.8rem;
+}
+
+.styled-list {
+    list-style: none;
+}
+
+.styled-list li {
+    padding: 0.5rem 0;
+    border-bottom: 1px dashed #eee;
+}
+
+/* Selector descendiente y pseudoclase :nth-child */
+.styled-list li:nth-child(even) {
+    background-color: #faf8f5;
+}
+
+.ingredients-media {
+    flex: 1;
+}
+
+.responsive-img {
+    width: 100%;
+    height: 100%;
+    max-height: 400px;
+    object-fit: cover;
+}
+
+/* ==========================================================================
+   3. SECCIÓN PREPARACIÓN
+   ========================================================================== */
+.steps-list {
+    list-style: none;
+    counter-reset: step-counter;
+}
+
+.step-item {
+    margin-bottom: 1.5rem;
+    background: #fdfbf7;
+    padding: 1.2rem;
+    border-left: 5px solid var(--accent-color);
+    border-radius: 0 8px 8px 0;
+}
+
+.step-content h3 {
+    font-family: var(--font-heading);
+    color: var(--primary-color);
+    margin-bottom: 0.4rem;
+}
+
+/* ==========================================================================
+   4. GALERÍA DE IMÁGENES (FLEXBOX)
+   ========================================================================== */
+.gallery-flex-container {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+}
+
+.gallery-card {
+    flex: 1;
+    overflow: hidden;
+    border-radius: 8px;
+    background-color: #fff;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+    transition: transform 0.3s ease;
+}
+
+.gallery-card:hover {
+    transform: translateY(-5px);
+}
+
+.gallery-card img {
+    width: 100%;
+    height: 220px;
+    object-fit: cover;
+    display: block;
+}
+
+.gallery-card figcaption {
+    padding: 0.8rem;
+    text-align: center;
+    font-size: 0.9rem;
+    color: var(--text-muted);
+}
+
+/* ==========================================================================
+   5. VIDEO TUTORIAL
+   ========================================================================== */
+.video-container {
+    position: relative;
+    padding-bottom: 56.25%; /* Relación de aspecto 16:9 */
+    height: 0;
+    overflow: hidden;
+}
+
+.video-container iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+}
+
+/* ==========================================================================
+   6. PIE DE PÁGINA
+   ========================================================================== */
+.main-footer {
+    background-color: #222;
+    color: #ccc;
+    text-align: center;
+    padding: 2rem 1rem;
+    margin-top: 3rem;
+}
+
+.footer-content p {
+    margin: 0.4rem 0;
+    font-size: 0.95rem;
+}
+
+.footer-content strong {
+    color: #fff;
+}
+
+/* ==========================================================================
+   DISENO RESPONSIVO (BREAKPOINTS)
+   ========================================================================== */
+
+/* Breakpoint 1: Tablet (min-width: 768px) */
+@media screen and (min-width: 768px) {
+    .header-container {
+        flex-direction: row;
+        justify-content: space-between;
+    }
+
+    .ingredients-flex-container {
+        flex-direction: row;
+    }
+
+    .gallery-flex-container {
+        flex-direction: row;
+    }
+}
+
+/* Breakpoint 2: Escritorio (min-width: 1380px) */
+@media screen and (min-width: 1380px) {
+    .main-content {
+        max-width: 1320px;
+    }
+
+    .recipe-title {
+        font-size: 2.5rem;
+    }
+
+    .recipe-section {
+        padding: 3rem;
+    }
+
+    .ingredients-lists {
+        flex-direction: row;
+    }
+
+    .list-card {
+        flex: 1;
+    }
+}
